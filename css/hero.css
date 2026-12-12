@@ -1,0 +1,109 @@
+/* ==========================================================================
+   hero.css
+   The top-of-page intro and the animated graphic.
+   ========================================================================== */
+
+.hero { padding-top: clamp(40px, 8vh, 72px); padding-bottom: 24px; }
+
+.hero-name {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* Scales from phone to desktop. */
+  font-size: clamp(56px, 11.5vw, 136px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.hero-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-end;
+  margin-top: 44px;
+}
+.hero-copy { flex: 1 1 460px; min-width: 0; }
+
+.hero-statement {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.4vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.hero-statement .hl { color: var(--accent); }
+.hero-statement .dim { color: var(--muted); }
+
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* Headshot: the photo sits inside a thin accent border, separated by a small
+   gap of page background (a "matted" frame), with no drop shadow. Adjust --frame-gap to taste. */
+.headshot {
+  --frame-gap: 8px;
+  flex: 0 0 236px;
+  width: 236px;
+  padding: var(--frame-gap);
+  border: 1.5px solid var(--accent);
+  border-radius: 34px;
+  background: var(--bg);
+}
+.headshot img {
+  width: 100%;
+  height: 260px;
+  border-radius: 26px;        /* outer radius minus the gap, so the curves line up */
+  object-fit: cover;
+  object-position: 50% 20%;   /* keep the face in frame */
+}
+
+/* ---------- Animated graphic under the hero ----------
+   The shapes are created by js/hero-art.js; this is where they get their looks.
+   Class names start with "ha-" (hero art). Colors all come from the theme tokens,
+   so the graphic follows light/dark mode on its own. */
+.art-wrap { padding-top: 40px; padding-bottom: clamp(56px, 9vh, 88px); }
+
+.hero-art {
+  margin: 0;
+  padding: 24px 24px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+.hero-art svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; }   /* click = replay */
+
+/* The input channels (left) */
+.ha-pill  { fill: var(--bg); stroke: var(--line); stroke-width: 1; }                          /* label chip */
+.ha-label { font: 600 11px var(--font-mono); fill: var(--muted); }
+.ha-rule  { stroke: var(--line); stroke-width: 1; }                                           /* faint baselines */
+.ha-chan  { stroke-width: 1.5; stroke-linecap: round; }
+.ha-xray  { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }    /* neutral line */
+.ha-pline { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }   /* glowing line inside the window */
+.ha-win   { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }             /* the sliding window */
+
+/* The neural network (middle) */
+.ha-wire      { fill: none; stroke: var(--line); stroke-width: 1.3; }       /* channel -> input node */
+.ha-wire--on  { stroke: var(--accent); stroke-width: 1.8; }
+.ha-edge-base { stroke: var(--line); stroke-width: 1.1; }                   /* grey connection */
+.ha-edge      { stroke: var(--accent); stroke-width: 1.1; }                 /* accent connection on top, faded by strength */
+.ha-node      { fill: var(--bg); stroke: var(--muted); stroke-width: 1.4; }
+.ha-node--on  { fill: var(--accent); stroke: var(--accent); }              /* opacity = how active the node is */
+
+/* The probability panel (right) */
+.ha-link    { stroke: var(--accent); stroke-width: 1.4; }                   /* output node -> panel */
+.ha-box     { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
+.ha-readout { font: 700 22px var(--font-display); fill: var(--accent); }    /* the big percentage */
+.ha-prob    { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .hero-art { padding: 16px 12px 8px; }
+
+  /* Put the headshot at the very top, above the eyebrow and name. The photo and the text
+     are normally in separate wrappers; "display: contents" dissolves the wrapper so "order"
+     can move the photo ahead of everything else. */
+  .hero { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero-body { display: contents; }
+  .headshot { order: -1; flex: none; width: 100%; max-width: 200px; margin-bottom: 28px; }
+  .headshot img { height: auto; aspect-ratio: 1 / 1.1; }
+  .hero-copy { margin-top: 36px; flex: none; width: 100%; }
+}

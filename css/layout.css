@@ -1,0 +1,192 @@
+/* ==========================================================================
+   layout.css
+   Page structure: wrapper, top bar, navigation, sections, footer.
+   ========================================================================== */
+
+/* Centered content column used inside every section. */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar-h);
+  background: var(--bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand: the logo on the left, with the name and a short tag line stacked beside it. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand-logo { width: 36px; height: 36px; flex: none; border-radius: 8px; }
+.brand-logo[hidden] { display: none; }
+
+/* Parts of the logo SVGs pick up their colors from the --lg-* tokens in tokens.css. */
+.lg-tile { fill: var(--lg-tile); }
+.lg-ink  { fill: var(--lg-ink); stroke: var(--lg-ink); }
+.lg-ink-stroke { stroke: var(--lg-ink); }
+.lg-g1 { stop-color: var(--lg-g1); }
+.lg-g2 { stop-color: var(--lg-g2); }
+.lg-n1 { stop-color: var(--lg-n1); }
+.lg-n2 { stop-color: var(--lg-n2); }
+
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-tags {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* On very narrow phones, tighten the tag line so it isn't cut off. */
+@media (max-width: 420px) {
+  .brand { gap: 10px; }
+  .brand-tags { font-size: 10px; letter-spacing: 0; }
+  .topbar-right { gap: 8px; }
+}
+
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+
+/* ---------- Navigation ---------- */
+.nav { display: flex; gap: 6px; }
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.nav-link:hover { color: var(--fg); }
+/* nav.js sets aria-current="true" on the link for the section in view. */
+.nav-link[aria-current="true"] { color: var(--fg); background: var(--accent-soft); }
+
+/* Square icon buttons (theme toggle, mobile menu). */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.icon-btn:hover { color: var(--fg); border-color: var(--accent); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* Show the sun in dark mode, the moon in light mode. */
+.icon-btn .icon-moon { display: block; }
+.icon-btn .icon-sun  { display: none; }
+[data-theme="dark"] .icon-btn .icon-moon { display: none; }
+[data-theme="dark"] .icon-btn .icon-sun  { display: block; }
+
+.menu-btn { display: none; }
+
+
+/* ---------- Sections ---------- */
+.section {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(64px, 10vh, 88px);
+  padding-bottom: clamp(64px, 10vh, 88px);
+}
+
+/* ---------- Footer / contact ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(64px, 10vh, 96px);
+  padding-bottom: 40px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 36px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.footer-links a { color: var(--muted); transition: color 0.25s var(--ease); }
+.footer-links a:hover { color: var(--accent); }
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Small screens: collapse the nav into a dropdown ---------- */
+@media (max-width: 820px) {
+  .menu-btn { display: grid; }
+
+  .nav {
+    position: fixed;
+    top: var(--bar-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--pad) 20px;
+    background: var(--bar);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; }
+
+  .nav-link {
+    padding: 14px 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .nav-link:last-child { border-bottom: 0; }
+  .nav-link[aria-current="true"] { background: none; color: var(--accent); }
+}

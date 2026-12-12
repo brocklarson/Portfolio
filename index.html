@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brock Larson · Software Engineer · Machine Learning</title>
+  <!-- (The next line is only used by Claude's artifact search. Safe to delete.) -->
+  <meta name="claude:search" content="Personal portfolio website for a software engineer and master's student working in machine learning. One scrolling page with an intro and headshot, an animated pipeline diagram, about, experience, research, projects and contact sections. Dark green accent with automatic light and dark themes. Placeholder text marks sections still to be filled in.">
+  <meta name="description" content="Brock Larson is a software engineer and M.S. student working in machine learning.">
+  <link rel="icon" href="assets/logos/node.svg" type="image/svg+xml">
+  <!-- Tab icon (above) and iPhone home-screen icon (below). Once you pick a final logo,
+       point both at it. See "Changing the logo" in the README. -->
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#077a33">
+
+  <!-- Fonts from Google Fonts. You can self-host them later if you want the page to work fully offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles, in the order they depend on each other: tokens (colors, fonts) first, components last. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- This one runs right away (no "defer") so the right light/dark theme is set before anything paints. -->
+  <script src="js/theme-init.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================================================================
+       TOP BAR: logo, name, section links, theme toggle
+       To add a section to the page: give the <section> an id, then add a link
+       below with data-nav and href="#that-id". The highlight-as-you-scroll
+       behavior picks it up automatically.
+       =================================================================== -->
+  <header class="topbar">
+    <div class="wrap">
+      <!-- Logo, name and the short line under it.
+           The two logos below are the options still being compared; js/logo-random.js shows
+           one at random. When you pick one, keep its <svg> and delete the other (README: "Changing the logo"). -->
+      <a class="brand" href="#top" aria-label="Brock Larson, back to top">
+        <svg class="brand-logo" data-logo="node" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop class="lg-g1" offset="0"/><stop class="lg-g2" offset="1"/></linearGradient></defs><rect class="lg-tile" width="64" height="64"/><path class="lg-ink-stroke" d="M18 10V55.5" stroke-width="7" fill="none"/><circle cx="33" cy="38.5" r="13.5" fill="none" stroke="url(#g2)" stroke-width="7"/></svg>
+        <svg class="brand-logo" data-logo="commit-midnight" viewBox="0 0 64 64" aria-hidden="true" hidden><defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop class="lg-g1" offset="0"/><stop class="lg-g2" offset="1"/></linearGradient><linearGradient id="n4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop class="lg-n1" offset="0"/><stop class="lg-n2" offset="1"/></linearGradient></defs><rect width="64" height="64" fill="url(#n4)"/><g fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V52"/><path d="M21 12H31A10 10 0 0 1 31 32H21"/><path d="M21 32H33A10 10 0 0 1 33 52H21"/></g><circle cx="21" cy="12" r="5.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/><circle cx="21" cy="32" r="5.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/><circle cx="21" cy="52" r="5.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Brock Larson</span>
+          <span class="brand-tags">Software Engineering · ML</span>
+        </span>
+      </a>
+
+      <div class="topbar-right">
+        <nav class="nav" id="site-nav" aria-label="Sections">
+          <a class="nav-link" data-nav href="#about">About</a>
+          <a class="nav-link" data-nav href="#experience">Experience</a>
+          <a class="nav-link" data-nav href="#research">Research</a>
+          <a class="nav-link" data-nav href="#projects">Projects</a>
+          <a class="nav-link" data-nav href="#contact">Contact</a>
+        </nav>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch appearance">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================================
+         INTRO
+         The name, the one-line statement and the headshot are plain HTML:
+         edit them right here. The keyword chips and link buttons come from
+         js/content.js (they are the two empty slots below).
+         =================================================================== -->
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Software Engineer · M.S. student · Machine Learning</p>
+      <h1 class="hero-name">Brock Larson</h1>
+
+      <div class="hero-body">
+        <div class="hero-copy">
+          <!-- TODO: replace the dimmed sentence with one line about your research. -->
+          <p class="hero-statement">
+            I ship software for a living and study <span class="hl">machine learning</span> on the side.
+            <span class="dim">[One sentence on what your research tries to do.]</span>
+          </p>
+
+          <div class="hero-tags" data-render="keywords"></div>
+          <div class="hero-links" data-render="hero-links"></div>
+        </div>
+
+        <!-- To swap the photo, replace assets/img/headshot.jpg (keep it roughly square). -->
+        <div class="headshot">
+          <img src="assets/img/headshot.jpg" alt="Portrait of Brock Larson" width="460" height="460">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ANIMATED GRAPHIC
+         Drawn by js/hero-art.js (made-up data, not real measurements).
+         Click it to replay. Its settings are at the top of that file.
+         =================================================================== -->
+    <section class="art-wrap wrap" aria-label="Animated illustration">
+      <figure class="hero-art">
+        <svg id="hero-art" viewBox="0 0 1000 340" role="img" aria-label="Labeled input channels stream past a sliding window into a neural network, and the predicted probability of a solar energetic particle event climbs once a flare appears."></svg>
+      </figure>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT
+         The text and the fact cards come from js/content.js ("about").
+         =================================================================== -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>About</h2>
+        <div class="about-grid" data-reveal>
+          <div class="card about-text" data-render="about-text"></div>
+          <div class="facts" data-render="about-facts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EXPERIENCE
+         Two columns: work on the left, school and research on the right.
+         The entries come from js/content.js ("experience"). Only the column
+         titles live here.
+         =================================================================== -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Experience</h2>
+        <div class="xp-grid">
+
+          <div class="card" data-reveal>
+            <p class="eyebrow xp-label">● Work</p>
+            <div data-render="experience-work"></div>
+          </div>
+
+          <div class="card" data-reveal>
+            <p class="eyebrow xp-label">○ Graduate research</p>
+            <div data-render="experience-school"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         RESEARCH
+         A numbered list of papers. Add one in js/content.js ("research");
+         the numbering is automatic.
+         =================================================================== -->
+    <section class="section" id="research">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Research</h2>
+        <div class="rows" data-reveal data-render="research"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS
+         A grid of cards. Add one in js/content.js ("projects"). Mark one
+         "featured" for a bigger card and "wide" to span two columns.
+         =================================================================== -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal>Projects</h2>
+        <div class="bento" data-reveal data-render="projects"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER / CONTACT
+       The email address and the links come from js/content.js.
+       ===================================================================== -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <a class="contact-email" data-render="email" href="#contact"></a>
+
+      <div class="footer-links" data-render="footer-links"></div>
+
+      <div class="colophon">
+        <span>© <span id="year">2026</span> Brock Larson</span>
+        <span>Built by hand</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- If someone browses with JavaScript off, the content sections above stay empty. Say so. -->
+  <noscript>
+    <p style="text-align:center;padding:24px;font-family:sans-serif">
+      This site fills in its sections with JavaScript. You can find me on
+      <a href="https://github.com/brocklarson">GitHub</a> or
+      <a href="https://www.linkedin.com/in/brock-larson/">LinkedIn</a>.
+    </p>
+  </noscript>
+
+  <!-- Scripts. They all use "defer", so the page is ready by the time they run.
+       content.js is the data, render.js turns it into HTML, and main.js starts everything last. -->
+  <script src="js/content.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/hero-art.js" defer></script>
+  <script src="js/logo-random.js" defer></script><!-- TEMPORARY: delete when you pick a logo -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

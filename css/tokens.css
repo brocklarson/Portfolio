@@ -1,0 +1,75 @@
+/* ==========================================================================
+   tokens.css
+   Design tokens only: colors, fonts, sizes. No selectors that style elements.
+   To re-theme the whole site, this is the only file you need to touch.
+   The active theme is set by js/theme.js via <html data-theme="light|dark">.
+   ========================================================================== */
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Brand accent. Change this one value to recolor the whole site.
+     Dark green; checked for readable contrast on the light background. */
+  --accent:        #077a33;
+  --accent-soft:   rgba(7, 122, 51, 0.09);   /* tinted fills, hover states */
+  --on-accent:     #ffffff;                   /* text drawn on top of --accent */
+
+  /* Surfaces and text */
+  --bg:            #f5f6fa;                   /* page background */
+  --surface:       #ffffff;                   /* cards, chips, buttons */
+  --bar:           rgba(245, 246, 250, 0.88); /* translucent top bar */
+  --fg:            #0d1220;                   /* primary text */
+  --muted:         #545b70;                   /* secondary text */
+  --line:          #dcdfea;                   /* borders and dividers */
+
+  /* Typography */
+  --font-display:  "Space Grotesk", system-ui, sans-serif;
+  --font-body:     "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:     "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Layout */
+  --wrap:          1160px;                    /* max content width */
+  --pad:           clamp(20px, 5vw, 32px);    /* side padding */
+  --bar-h:         64px;                      /* top bar height */
+  --radius-lg:     20px;
+  --radius-md:     12px;
+  --radius-sm:     6px;
+
+  /* Motion */
+  --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Logo colors (used by the inline logo SVGs in index.html).
+     The mint tile and dark ink flip in dark mode, below. */
+  --lg-tile:       #E6F2EA;                   /* mint tile behind the mark */
+  --lg-ink:        #0B1220;                   /* dark parts of the mark */
+  --lg-g1:         #0a9140;                   /* green gradient, top */
+  --lg-g2:         #056428;                   /* green gradient, bottom */
+  --lg-n1:         #16233B;                   /* midnight tile gradient, top */
+  --lg-n2:         #0B1220;                   /* midnight tile gradient, bottom */
+}
+
+/* ---------- Dark theme ---------- */
+/* The accent is brightened here: the light-mode green is too dim on navy. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent:        #34c760;
+  --accent-soft:   rgba(52, 199, 96, 0.10);
+  --on-accent:     #04140a;
+
+  --bg:            #0a0e1a;
+  --surface:       #101627;
+  --bar:           rgba(10, 14, 26, 0.86);
+  --fg:            #eef1f8;
+  --muted:         #98a1b8;
+  --line:          #1e2538;
+
+  /* Logo colors, dark-mode versions */
+  --lg-tile:       #14301F;                   /* deep green tile */
+  --lg-ink:        #E6F2EA;
+  --lg-g1:         #2fc15f;
+  --lg-g2:         #1a9a45;
+  --lg-n1:         #1d2d4a;                   /* just slightly lighter than in light mode */
+  --lg-n2:         #111c33;
+}
