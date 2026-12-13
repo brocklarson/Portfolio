@@ -51,7 +51,7 @@ Site.content = {
   about: {
     paragraphs: [
       "Hi, I'm Brock. I'm a software engineer at Apogee Instruments building calibration software for environmental sensors as well as tools that enable scientists to get the most out of their data, and a part-time M.S. student at Utah State University.",
-      "My research is on predicting rare space weather phenomenon with only few positive examples. I like working where the two meet: software that has to be reliable, and questions that don't have answers yet."
+      "My research is on predicting rare space weather phenomena with only a few positive examples. I like working where the two meet: software that has to be reliable, and questions that don't have answers yet."
     ],
     facts: [
       { label: "Now",      value: "Engineer at Apogee Instruments" },
@@ -70,7 +70,7 @@ Site.content = {
         dates: "2023 – Present",
         role: "Software Engineer",
         org: "Apogee Instruments",
-      description: "I devlop calibration software for sensors such as spectroradiometers, pyranometers, and greenhouse sensors, as well as scientific applications that enables reseraches to get the most from their data."
+      description: "I develop calibration software for sensors such as spectroradiometers, pyranometers, and greenhouse sensors, as well as scientific applications that enable researchers to get the most from their data."
       },
       {
         dates: "2018 – 2023",
