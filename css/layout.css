@@ -31,7 +31,7 @@
   gap: 24px;
 }
 
-/* Brand: the logo on the left, with the name and a short tag line stacked beside it. */
+/* Brand: the logo on the left, with the name beside it. */
 .brand {
   display: flex;
   align-items: center;
@@ -50,32 +50,27 @@
 .lg-n1 { stop-color: var(--lg-n1); }
 .lg-n2 { stop-color: var(--lg-n2); }
 
-.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   white-space: nowrap;
-}
-.brand-tags {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* On very narrow phones, tighten the tag line so it isn't cut off. */
+/* On very narrow phones, tighten the spacing. */
 @media (max-width: 420px) {
   .brand { gap: 10px; }
-  .brand-tags { font-size: 10px; letter-spacing: 0; }
   .topbar-right { gap: 8px; }
 }
 
 .topbar-right { display: flex; align-items: center; gap: 16px; }
+
+/* Smallest phones: less letter spacing so the name stays clear of the buttons. */
+@media (max-width: 360px) {
+  .brand-name { letter-spacing: 0.1em; }
+}
 
 /* ---------- Navigation ---------- */
 .nav { display: flex; gap: 6px; }
@@ -129,14 +124,21 @@
 /* ---------- Footer / contact ---------- */
 .footer {
   border-top: 1px solid var(--line);
-  padding-top: clamp(64px, 10vh, 96px);
-  padding-bottom: 40px;
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+/* Email on the left, links on the right. They stack on narrow screens. */
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
 }
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 32px;
-  margin-top: 36px;
   font-family: var(--font-mono);
   font-size: 13px;
 }
@@ -148,9 +150,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 64px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  margin-top: 36px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;

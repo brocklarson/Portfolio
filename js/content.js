@@ -21,9 +21,9 @@ window.Site = window.Site || {};
 Site.content = {
 
   /* ------------------------------------------------------------------------
-     Contact email. Shown big in the footer.
+     Contact email. Shown in the footer.
      ------------------------------------------------------------------------ */
-  email: "you@example.com",   // TODO: your real email
+  email: "brock.larson0725@gmail.com",  
 
   /* ------------------------------------------------------------------------
      Links
@@ -35,7 +35,7 @@ Site.content = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/brock-larson/", hero: true, footer: true, primary: true },
     { label: "GitHub",   url: "https://github.com/brocklarson",            hero: true, footer: true }
 
-    // Add these when you have them (remove the // and don't forget the comma after the entry above):
+    // Add more when ready:
     // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=YOUR_ID", hero: true, footer: true },
     // { label: "Email",          url: "mailto:you@example.com",                           hero: true }
   ],
@@ -43,20 +43,20 @@ Site.content = {
   /* ------------------------------------------------------------------------
      Keyword chips under the intro sentence at the top.
      ------------------------------------------------------------------------ */
-  keywords: ["[keyword]", "[keyword]", "[keyword]", "[keyword]"],
+  keywords: ["Machine Learning", "Multivariate Time Series", "Environmental Sensing", "Data Analysis"],
 
   /* ------------------------------------------------------------------------
      About: a few short paragraphs, plus the small "fact" cards beside them.
      ------------------------------------------------------------------------ */
   about: {
     paragraphs: [
-      "Hi, I'm Brock. I'm a software engineer at [Company] building [what you build], and a part-time M.S. student at [University].",
-      "My research is on [topic]. I like working where the two meet: software that has to be reliable, and questions that don't have answers yet."
+      "Hi, I'm Brock. I'm a software engineer at Apogee Instruments building calibration software for environmental sensors as well as tools that enable scientists to get the most out of their data, and a part-time M.S. student at Utah State University.",
+      "My research is on predicting rare space weather phenomenon with only few positive examples. I like working where the two meet: software that has to be reliable, and questions that don't have answers yet."
     ],
     facts: [
-      { label: "Now",      value: "Engineer at [Company]" },
-      { label: "Studying", value: "M.S. [Field], [University]" },
-      { label: "Based in", value: "[City, State]" }
+      { label: "Now",      value: "Engineer at Apogee Instruments" },
+      { label: "Studying", value: "M.S. Computer Science, USU" },
+      { label: "Based in", value: "Logan, UT" }
     ]
   },
 
@@ -67,31 +67,31 @@ Site.content = {
   experience: {
     work: [
       {
-        dates: "[Start] – Present",
+        dates: "2023 – Present",
         role: "Software Engineer",
-        org: "[Company]",
-        description: "[What you own and the impact it had.]"
+        org: "Apogee Instruments",
+      description: "I devlop calibration software for sensors such as spectroradiometers, pyranometers, and greenhouse sensors, as well as scientific applications that enables reseraches to get the most from their data."
       },
       {
-        dates: "[Start] – [End]",
-        role: "[Earlier role]",
-        org: "[Company]",
-        description: "[A line about what you did.]"
+        dates: "2018 – 2023",
+        role: "Japanese IP Translator",
+        org: "Questel · Remote",
+        description: "Before diving into the world of software engineering, I worked as a Japanese IP translator, translating patent applications and other intellectual property documents from Japanese to English."
       }
     ],
 
     school: [
       {
-        dates: "[Start] – Present",
+        dates: "2026 – Present",
         role: "Research Assistant",
-        org: "[Lab] · [University]",
-        description: "[Thesis topic and what you're trying to find out.]"
+        org: "HiDAM Lab · Utah State University",
+        description: "Predicting solar energetic particle events from multivariate time series using triplet loss and metric learning."
       },
       {
-        dates: "[Start] – Present",
-        role: "M.S. in [Field]",
-        org: "[University] · part-time",
-        description: "[Focus area or coursework worth mentioning.]"
+        dates: "2026 – Present",
+        role: "M.S. in Computer Science",
+        org: "Utah State University",
+        description: "Focusing on machine learning and data analysis for environmental sensing and space weather prediction. Anticipated graduation in 2028."
       }
     ]
   },
@@ -103,23 +103,11 @@ Site.content = {
      ------------------------------------------------------------------------ */
   research: [
     {
-      title: "[Title of your paper or thesis project]",
-      note: "[One line on the problem and your approach.]",
-      meta: "[Year] · [Venue]",
-      url: ""   // TODO
+      title: "Triplet Loss for Solar Energetic Particle Prediction",
+      note: "Solar energetic particle events release high-energy protons that can damage spacecraft, endanger astronauts, and disrupt communications, making early prediction important in space weather research. SEP prediction from multivariate time series is hampered by extreme class imbalance, with SEP windows making up less than one percent of a dataset spanning 1998 to 2013. Imbalance of this kind is usually addressed by resampling, augmenting, or cleaning the data, while metric learning has received limited attention for SEP prediction.",
+      meta: "2026 · Under Review",
+      url: "https://github.com/brocklarson/SEP_Triplet_Loss"   // TODO: Update with a static site once built
     },
-    {
-      title: "[Title of a second paper]",
-      note: "[One line on the problem and your approach.]",
-      meta: "[Year] · [Venue]",
-      url: ""   // TODO
-    },
-    {
-      title: "[Current thesis direction]",
-      note: "[What you're working on now.]",
-      meta: "In progress",
-      url: ""   // TODO
-    }
   ],
 
   /* ------------------------------------------------------------------------
@@ -145,7 +133,7 @@ Site.content = {
       title: "[Project]",
       description: "[One line.]",
       stack: "[Stack]",
-      url: "https://github.com/brocklarson"    // TODO
+      url: "https://github.com/brocklarson",    // TODO
     },
     {
       title: "[Project]",
