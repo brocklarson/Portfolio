@@ -39,14 +39,12 @@
   /* Motion */
   --ease:          cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  /* Logo colors (used by the inline logo SVGs in index.html).
+  /* Logo colors (used by the inline logo SVG in index.html).
      The mint tile and dark ink flip in dark mode, below. */
   --lg-tile:       #E6F2EA;                   /* mint tile behind the mark */
   --lg-ink:        #0B1220;                   /* dark parts of the mark */
   --lg-g1:         #0a9140;                   /* green gradient, top */
   --lg-g2:         #056428;                   /* green gradient, bottom */
-  --lg-n1:         #16233B;                   /* midnight tile gradient, top */
-  --lg-n2:         #0B1220;                   /* midnight tile gradient, bottom */
 }
 
 /* ---------- Dark theme ---------- */
@@ -70,6 +68,4 @@
   --lg-ink:        #E6F2EA;
   --lg-g1:         #2fc15f;
   --lg-g2:         #1a9a45;
-  --lg-n1:         #1d2d4a;                   /* just slightly lighter than in light mode */
-  --lg-n2:         #111c33;
 }

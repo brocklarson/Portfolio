@@ -50,8 +50,8 @@ Site.content = {
      ------------------------------------------------------------------------ */
   about: {
     paragraphs: [
-      "Hi, I'm Brock. I'm a software engineer at Apogee Instruments building calibration software for environmental sensors as well as tools that enable scientists to get the most out of their data, and a part-time M.S. student at Utah State University.",
-      "My research is on predicting rare space weather phenomena with only a few positive examples. I like working where the two meet: software that has to be reliable, and questions that don't have answers yet."
+      "I'm a software engineer at Apogee Instruments, where I write calibration software for environmental sensors and the apps researchers use to collect and analyze their data. I'm also a part-time M.S. student in computer science at Utah State University.",
+      "My research is on predicting solar energetic particle events, bursts of high-energy protons that can damage spacecraft and endanger astronauts. They make up less than 1% of my dataset, so I'm using contrastive learning techniques to help improve current prediction capabilities.",
     ],
     facts: [
       { label: "Now",      value: "Engineer at Apogee Instruments" },
@@ -111,36 +111,37 @@ Site.content = {
   ],
 
   /* ------------------------------------------------------------------------
-     Projects: shown as a grid of cards.
+     Projects.
+     image:    path to a phone screenshot -> large row with a phone mockup
+               (add imageAlt to describe it). Without it, the entry is a grid card.
+     mockup:   true if the image already includes the phone(s), on a transparent background
+     linkLabel: text of the link on a screenshot row.
      featured: true  -> bigger card (use it on one, ideally the first)
      wide:     true  -> card spans two columns
      ------------------------------------------------------------------------ */
   projects: [
     {
-      title: "[Featured project]",
-      description: "[One or two lines on what it does and why you built it.]",
-      stack: "[Stack] · [Stack] · [Stack]",
-      url: "https://github.com/brocklarson",   // TODO
+      title: "Apogee Connect",
+      description: "Solo developer on a mobile app for Apogee Instruments' Bluetooth devices. It enables real-time data visualization with interactive graphs for getting the most out of your data. Seamlessly record and export your data to a CSV, configure your device settings, setup field data collection, and monitor key metrics at a glance.",
+      stack: "iOS · Android · Bluetooth",
+      url: "",
+      linkLabel: "View on the App Store",
+      image: "assets/img/apogee-connect.webp",
+      mockup: true,
+      imageAlt: "Two phones running Apogee Connect: greenhouse temperature and humidity charts, and live sensor readings"
+    },
+    {
+      title: "Spectroradiometer Calibrator",
+      description: "High-frequency spectroradiometer calibration system utilizing multivariate regression to model signal drift across temperature and integration time, followed by wavelength-specific radiometric scaling against a reference source to output absolute irradiance.",
+      stack: "PySide6 · NumPy · SciPy",
+      url: "https://www.apogeeinstruments.com/field-spectroradiometers/",
       featured: true, wide: true
     },
     {
-      title: "[Project]",
-      description: "[One line.]",
-      stack: "[Stack]",
-      url: "https://github.com/brocklarson"    // TODO
+      title: "Home Library",
+      description: "A simple, searchable catalog of my personal book collection built for the web.",
+      stack: "HTML · CSS · JavaScript · SQL",
+      url: "https://library.brocklarson.dev"
     },
-    {
-      title: "[Project]",
-      description: "[One line.]",
-      stack: "[Stack]",
-      url: "https://github.com/brocklarson",    // TODO
-    },
-    {
-      title: "[Project]",
-      description: "[One line on what it does.]",
-      stack: "[Stack] · [Stack]",
-      url: "https://github.com/brocklarson",   // TODO
-      wide: true
-    }
   ]
 };

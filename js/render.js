@@ -97,9 +97,40 @@ Site.render = (function () {
       });
     },
 
-    // Grid of project cards.
+    // Projects with a screenshot: text on one side, phone mockup on the other.
+    "project-showcase": function (slot, content) {
+      content.projects.filter(function (p) { return p.image; }).forEach(function (project) {
+        var row = make("article", "card showcase-item");
+        row.setAttribute("data-reveal", "");
+
+        var copy = make("div", "showcase-copy");
+        var link = null;
+        if (project.url) {
+          link = linkOrBox(project.url, "btn");
+          link.textContent = (project.linkLabel || "View project") + " ↗";
+        }
+        add(copy,
+          make("h3", "project-title", project.title),
+          project.description ? make("p", "project-desc", project.description) : null,
+          project.stack ? make("span", "project-stack", project.stack) : null,
+          link);
+
+        var img = make("img");
+        img.src = project.image;
+        img.alt = project.imageAlt || project.title + " screenshot";
+        img.width = project.mockup ? 1100 : 600;
+        img.height = project.mockup ? 1326 : 1298;
+        img.loading = "lazy";
+
+        // A mockup already has its phone(s); a plain screenshot gets the CSS phone frame.
+        add(row, copy, add(make("div", project.mockup ? "mockup" : "phone"), img));
+        slot.appendChild(row);
+      });
+    },
+
+    // Grid of project cards (everything without a screenshot).
     "projects": function (slot, content) {
-      content.projects.forEach(function (project) {
+      content.projects.filter(function (p) { return !p.image; }).forEach(function (project) {
         var classes = "card" + (project.url ? " card--link" : "") +
                       (project.wide ? " bento-wide" : "") + (project.featured ? " bento-feature" : "");
         var card = linkOrBox(project.url, classes);

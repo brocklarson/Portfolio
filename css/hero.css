@@ -1,9 +1,9 @@
 /* ==========================================================================
    hero.css
-   The top-of-page intro and the animated graphic.
+   The top-of-page intro.
    ========================================================================== */
 
-.hero { padding-top: clamp(40px, 8vh, 72px); padding-bottom: 24px; }
+.hero { padding-top: clamp(40px, 8vh, 72px); padding-bottom: clamp(56px, 9vh, 88px); }
 
 /* The name: small, light, widely spaced capitals with a short accent rule under it. */
 .hero-name {
@@ -70,48 +70,8 @@
   object-position: 50% 20%;   /* keep the face in frame */
 }
 
-/* ---------- Animated graphic under the hero ----------
-   The shapes are created by js/hero-art.js; this is where they get their looks.
-   Class names start with "ha-" (hero art). Colors all come from the theme tokens,
-   so the graphic follows light/dark mode on its own. */
-.art-wrap { padding-top: 40px; padding-bottom: clamp(56px, 9vh, 88px); }
-
-.hero-art {
-  margin: 0;
-  padding: 24px 24px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface);
-}
-.hero-art svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; }   /* click = replay */
-
-/* The input channels (left) */
-.ha-pill  { fill: var(--bg); stroke: var(--line); stroke-width: 1; }                          /* label chip */
-.ha-label { font: 600 11px var(--font-mono); fill: var(--muted); }
-.ha-rule  { stroke: var(--line); stroke-width: 1; }                                           /* faint baselines */
-.ha-chan  { stroke-width: 1.5; stroke-linecap: round; }
-.ha-xray  { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; }    /* neutral line */
-.ha-pline { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }   /* glowing line inside the window */
-.ha-win   { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }             /* the sliding window */
-
-/* The neural network (middle) */
-.ha-wire      { fill: none; stroke: var(--line); stroke-width: 1.3; }       /* channel -> input node */
-.ha-wire--on  { stroke: var(--accent); stroke-width: 1.8; }
-.ha-edge-base { stroke: var(--line); stroke-width: 1.1; }                   /* grey connection */
-.ha-edge      { stroke: var(--accent); stroke-width: 1.1; }                 /* accent connection on top, faded by strength */
-.ha-node      { fill: var(--bg); stroke: var(--muted); stroke-width: 1.4; }
-.ha-node--on  { fill: var(--accent); stroke: var(--accent); }              /* opacity = how active the node is */
-
-/* The probability panel (right) */
-.ha-link    { stroke: var(--accent); stroke-width: 1.4; }                   /* output node -> panel */
-.ha-box     { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
-.ha-readout { font: 700 22px var(--font-display); fill: var(--accent); }    /* the big percentage */
-.ha-prob    { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
-
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
-  .hero-art { padding: 16px 12px 8px; }
-
   /* Put the headshot at the very top, above the name. The photo and the text
      are normally in separate wrappers; "display: contents" dissolves the wrapper so "order"
      can move the photo ahead of everything else. */

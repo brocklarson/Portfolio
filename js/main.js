@@ -11,9 +11,6 @@
   Site.theme.init();      // light/dark toggle
   Site.nav.init();        // highlight the current section, mobile menu
   Site.reveal.init();     // fade things in as you scroll
-  Site.heroArt.init();    // the animated graphic
-
-  if (Site.logoRandom) Site.logoRandom.init();   // TEMPORARY: random logo until you pick one
 
   // Keep the footer year current so it never needs editing.
   var year = document.getElementById("year");

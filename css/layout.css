@@ -39,16 +39,12 @@
   min-width: 0;
 }
 .brand-logo { width: 36px; height: 36px; flex: none; border-radius: 8px; }
-.brand-logo[hidden] { display: none; }
 
-/* Parts of the logo SVGs pick up their colors from the --lg-* tokens in tokens.css. */
+/* Parts of the logo SVG pick up their colors from the --lg-* tokens in tokens.css. */
 .lg-tile { fill: var(--lg-tile); }
-.lg-ink  { fill: var(--lg-ink); stroke: var(--lg-ink); }
 .lg-ink-stroke { stroke: var(--lg-ink); }
 .lg-g1 { stop-color: var(--lg-g1); }
 .lg-g2 { stop-color: var(--lg-g2); }
-.lg-n1 { stop-color: var(--lg-n1); }
-.lg-n2 { stop-color: var(--lg-n2); }
 
 .brand-name {
   font-family: var(--font-display);

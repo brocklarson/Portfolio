@@ -146,6 +146,61 @@
 .project-desc { font-size: 15px; color: var(--muted); max-width: 52ch; }
 .project-stack { margin-top: auto; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
 
+/* ---------- Project showcase (screenshot rows) ---------- */
+.showcase:not(:empty) { display: grid; gap: 16px; margin-bottom: 16px; }
+
+.showcase-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 48px;
+}
+.showcase-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.showcase-copy .project-title { font-size: clamp(26px, 3vw, 32px); }
+.showcase-copy .project-desc { font-size: 17px; }
+.showcase-copy .project-stack { margin-top: 0; }
+
+/* Every second row puts the phone on the left. */
+.showcase-item:nth-child(even) .phone,
+.showcase-item:nth-child(even) .mockup { order: -1; }
+
+/* A ready-made mockup image (transparent background). */
+.mockup { justify-self: center; width: min(320px, 90%); }
+.mockup img { width: 100%; height: auto; filter: drop-shadow(0 22px 24px rgba(0, 0, 0, 0.22)); }
+
+/* The phone is drawn in CSS around a plain screenshot. */
+.phone {
+  position: relative;
+  justify-self: center;
+  width: min(215px, 100%);
+  padding: 9px;
+  border-radius: 44px;
+  background: #15181f;
+  box-shadow: 0 0 0 1.5px #5b6170, 0 28px 48px -20px rgba(0, 0, 0, 0.45);
+  transform: rotate(3deg);
+}
+.phone::before {            /* the camera cutout */
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 30%;
+  height: 18px;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.phone img { width: 100%; height: auto; border-radius: 35px; }
+.showcase-item:nth-child(even) .phone { transform: rotate(-3deg); }
+
+@media (max-width: 640px) {
+  .showcase-item { grid-template-columns: minmax(0, 1fr); padding: 24px 24px 40px; }
+  .showcase-item:nth-child(even) .phone,
+  .showcase-item:nth-child(even) .mockup { order: 0; }
+  .phone { width: min(200px, 85%); }
+}
+
 /* ---------- Contact ---------- */
 .contact-email {
   display: inline-block;
