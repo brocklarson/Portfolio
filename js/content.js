@@ -1,21 +1,4 @@
-/* ==========================================================================
-   content.js
-   ALL the text you'll want to update lives in this one file.
-   The page is built from it by js/render.js, so you don't edit index.html
-   to add a paper or a project. Just add an entry below and save.
 
-   Quick guide
-     - Add a paper:    add an object to `research`   (the 01, 02, 03 numbers are automatic)
-     - Add a project:  add an object to `projects`
-     - Add a job:      add an object to `experience.work`
-     - Add a degree or lab:  add an object to `experience.school`
-     - Newest first in every list.
-     - Wrap text in "double quotes". Every entry except the last needs a comma after its }.
-     - A `url` is optional. Leave it out and the entry shows as plain text (no link, no arrow).
-     - Prefer a quick edit in GitHub? Same file, same rules.
-
-   Anything still in [square brackets] is a placeholder waiting for your real info.
-   ========================================================================== */
 window.Site = window.Site || {};
 
 Site.content = {
@@ -34,10 +17,6 @@ Site.content = {
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/brock-larson/", hero: true, footer: true, primary: true },
     { label: "GitHub",   url: "https://github.com/brocklarson",            hero: true, footer: true }
-
-    // Add more when ready:
-    // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=YOUR_ID", hero: true, footer: true },
-    // { label: "Email",          url: "mailto:you@example.com",                           hero: true }
   ],
 
   /* ------------------------------------------------------------------------
@@ -61,8 +40,7 @@ Site.content = {
   },
 
   /* ------------------------------------------------------------------------
-     Experience. Two columns: your job(s), and school / research.
-     For a current role, put "Present" as the end date.
+     Experience. Two columns: job(s), and school / research.
      ------------------------------------------------------------------------ */
   experience: {
     work: [
@@ -98,8 +76,7 @@ Site.content = {
 
   /* ------------------------------------------------------------------------
      Research: papers, preprints, thesis work.
-     Link `url` to the paper, an arXiv page, or a page of your own about it.
-     `meta` is the small text on the right (year, venue, "In progress", ...).
+     `meta` is the small text on the right (year, venue, "In progress", etc.).
      ------------------------------------------------------------------------ */
   research: [
     {
@@ -112,11 +89,10 @@ Site.content = {
 
   /* ------------------------------------------------------------------------
      Projects.
-     image:    path to a phone screenshot -> large row with a phone mockup
-               (add imageAlt to describe it). Without it, the entry is a grid card.
+     image:    path to a image -> large row with a phone mockup
      mockup:   true if the image already includes the phone(s), on a transparent background
      linkLabel: text of the link on a screenshot row.
-     featured: true  -> bigger card (use it on one, ideally the first)
+     featured: true  -> bigger card
      wide:     true  -> card spans two columns
      ------------------------------------------------------------------------ */
   projects: [
