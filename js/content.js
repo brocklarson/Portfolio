@@ -108,7 +108,7 @@ Site.content = {
     },
     {
       title: "Spectroradiometer Calibrator",
-      description: "High-frequency spectroradiometer calibration system utilizing multivariate regression to model signal drift across temperature and integration time, followed by wavelength-specific radiometric scaling against a reference source to output absolute irradiance.",
+      description: "High-frequency spectroradiometer calibration system utilizing multivariate regression to model signal drift across temperature and integration time, followed by wavelength-specific radiometric scaling against a reference source to convert to absolute irradiance.",
       stack: "PySide6 · NumPy · SciPy",
       url: "https://www.apogeeinstruments.com/field-spectroradiometers/",
       featured: true, wide: true
