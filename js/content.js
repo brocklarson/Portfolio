@@ -33,9 +33,9 @@ Site.content = {
       "My research is on predicting solar energetic particle events, bursts of high-energy protons that can damage spacecraft and endanger astronauts. They make up less than 1% of my dataset, so I'm using contrastive learning techniques to help improve current prediction capabilities.",
     ],
     facts: [
-      { label: "Now",      value: "Engineer at Apogee Instruments" },
+      { label: "Work", value: "Engineer at Apogee Instruments" },
       { label: "Studying", value: "M.S. Computer Science, USU" },
-      { label: "Based in", value: "Logan, UT" }
+      { label: "Background", value: "B.S. Mechanical Engineering, USU" }
     ]
   },
 
